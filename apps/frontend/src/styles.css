@@ -1,0 +1,135 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --panel: #111936;
+  --panel-2: #182246;
+  --text: #e8ecff;
+  --muted: #92a0d7;
+  --accent: #7c9cff;
+  --accent-2: #35d0ba;
+  --danger: #ff758f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: radial-gradient(circle at top left, #17224a 0%, var(--bg) 55%);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+}
+
+.sidebar {
+  padding: 24px;
+  background: rgba(9, 14, 32, 0.9);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar nav {
+  display: grid;
+  gap: 8px;
+}
+
+.sidebar nav a,
+.sidebar button,
+.auth-card button,
+.panel button {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 0;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #07101f;
+  font-weight: 700;
+}
+
+.sidebar nav a.active {
+  outline: 2px solid rgba(124, 156, 255, 0.5);
+}
+
+.content {
+  padding: 32px;
+}
+
+.auth-card,
+.panel,
+section {
+  max-width: 920px;
+  background: rgba(17, 25, 54, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+.auth-card {
+  width: min(420px, calc(100% - 32px));
+  margin: 8vh auto;
+  display: grid;
+  gap: 12px;
+}
+
+.auth-card input,
+.panel input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.cards article {
+  min-height: 110px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(124, 156, 255, 0.18), rgba(53, 208, 186, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.page-shell {
+  padding: 32px;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}

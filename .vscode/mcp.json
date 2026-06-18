@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "store-rating-api": {
+      "type": "stdio",
+      "command": "npm",
+      "args": ["run", "dev", "--workspace", "@store-rating/backend"]
+    }
+  }
+}
